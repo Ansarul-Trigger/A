@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Background Animation</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Background container */
+    .background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    /* Big "A" style */
+    .letter {
+        position: absolute;
+        font-size: 35vw;
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.05);
+        user-select: none;
+        transform: translate(-50%, -50%);
+        left: 50%;
+        top: 50%;
+        filter: blur(1px);
+        transition: transform 0.2s linear;
+    }
+
+    /* soft glow layer */
+    .glow {
+        position: absolute;
+        width: 60vw;
+        height: 60vw;
+        background: radial-gradient(circle, rgba(0,0,0,0.08), transparent 60%);
+        border-radius: 50%;
+        filter: blur(40px);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        animation: pulse 6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0.4;
+        }
+        50% {
+            transform: translate(-50%, -50%) scale(1.2);
+            opacity: 0.2;
+        }
+    }
+
+    /* floating subtle motion */
+    .float {
+        animation: floatAnim 8s infinite ease-in-out;
+    }
+
+    @keyframes floatAnim {
+        0%   { transform: translate(-50%, -50%) translateY(0px); }
+        50%  { transform: translate(-50%, -50%) translateY(-20px); }
+        100% { transform: translate(-50%, -50%) translateY(0px); }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="background">
+    <div class="glow"></div>
+    <div class="letter float" id="letterA">A</div>
+</div>
+
+<script>
+    // Mouse interaction for subtle movement
+    const letter = document.getElementById("letterA");
+
+    document.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+        letter.style.transform =
+            `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+    });
+</script>
+
+</body>
+</html>
